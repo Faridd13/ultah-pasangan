@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Favorite Person ❤️</title>
+    <meta name="description" content="Website ulang tahun spesial bertema Deep Ocean untuk pacarku tersayang.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Latar Belakang Buih Air / Partikel Laut -->
+    <div id="bubble-container"></div>
+
+    <!-- Gelombang Ombak Laut di Bawah & Atas -->
+    <div class="ocean-wave wave-top-1"></div>
+    <div class="ocean-wave wave-top-2"></div>
+    <div class="ocean-wave wave-bottom-1"></div>
+    <div class="ocean-wave wave-bottom-2"></div>
+
+    <!-- Partikel Salju Putih Melayang -->
+    <div class="water-particle" style="--top:-5%;--left:8%;--dur:18s;--drift:25px;width:4px;height:4px;"></div>
+    <div class="water-particle" style="--top:-10%;--left:22%;--dur:22s;--drift:-20px;width:6px;height:6px;"></div>
+    <div class="water-particle" style="--top:-3%;--left:38%;--dur:17s;--drift:35px;width:3px;height:3px;"></div>
+    <div class="water-particle" style="--top:-8%;--left:55%;--dur:25s;--drift:-30px;width:5px;height:5px;"></div>
+    <div class="water-particle" style="--top:-5%;--left:70%;--dur:20s;--drift:20px;width:4px;height:4px;"></div>
+    <div class="water-particle" style="--top:-12%;--left:85%;--dur:15s;--drift:-25px;width:6px;height:6px;"></div>
+    <div class="water-particle" style="--top:-7%;--left:45%;--dur:28s;--drift:40px;width:3px;height:3px;"></div>
+    <div class="water-particle" style="--top:-4%;--left:92%;--dur:19s;--drift:-15px;width:5px;height:5px;"></div>
+    <div class="water-particle" style="--top:-9%;--left:15%;--dur:24s;--drift:30px;width:4px;height:4px;"></div>
+    <div class="water-particle" style="--top:-6%;--left:63%;--dur:21s;--drift:-35px;width:6px;height:6px;"></div>
+    <div class="water-particle" style="--top:-11%;--left:30%;--dur:16s;--drift:15px;width:3px;height:3px;"></div>
+    <div class="water-particle" style="--top:-3%;--left:78%;--dur:23s;--drift:-40px;width:5px;height:5px;"></div>
+    <div class="water-particle" style="--top:-8%;--left:50%;--dur:26s;--drift:20px;width:4px;height:4px;"></div>
+    <div class="water-particle" style="--top:-5%;--left:5%;--dur:14s;--drift:-20px;width:7px;height:7px;"></div>
+    <div class="water-particle" style="--top:-10%;--left:97%;--dur:29s;--drift:10px;width:3px;height:3px;"></div>
+
+
+    <!-- 1. LAYAR KODE PIN (SECRET CODE SCREEN) -->
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="pin-card">
+            <div class="pin-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                    <path
+                        d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+                </svg>
+            </div>
+            <span class="pin-badge">FOR YOUR EYES ONLY</span>
+            <h1 class="pin-title">Enter Your Secret Code</h1>
+            <p class="pin-subtitle">Something has been waiting just past the surface, only for you.</p>
+
+            <div class="pin-inputs">
+                <input type="password" maxlength="1" class="pin-box" pattern="[0-9]*" inputmode="numeric" autofocus>
+                <input type="password" maxlength="1" class="pin-box" pattern="[0-9]*" inputmode="numeric">
+                <input type="password" maxlength="1" class="pin-box" pattern="[0-9]*" inputmode="numeric">
+                <input type="password" maxlength="1" class="pin-box" pattern="[0-9]*" inputmode="numeric">
+            </div>
+
+            <p id="pin-error" class="pin-error hidden">Kode nya tahun lahir kamu xixixi</p>
+
+            <button id="unlock-btn" class="btn btn-unlock">Unlock it &rarr;</button>
+        </div>
+    </div>
+
+    <!-- 2. PEMUTAR MUSIK (EXPANDED POPUP + MINI BAR) -->
+    <div id="spotify-player" class="spotify-player hidden">
+
+        <!-- ===== EXPANDED VIEW (POPUP BESAR) ===== -->
+        <div class="player-expanded" id="player-expanded">
+            <!-- Tombol minimize -->
+            <button class="player-minimize-btn" id="player-minimize-btn" aria-label="Minimize Player">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M19 13H5v-2h14v2z"/>
+                </svg>
+            </button>
+
+            <!-- Album Art besar -->
+            <div class="player-exp-art-wrapper">
+                <img src="assets/birthday_illustration.png" alt="Album Art" id="player-album-art" class="album-art">
+                <div class="player-exp-art-glow"></div>
+            </div>
+
+            <!-- Info lagu -->
+            <div class="player-exp-info">
+                <p class="player-exp-title">Masa Ini, Nanti, Dan Masa Indah Lainnya</p>
+                <p class="player-exp-artist">NUCA</p>
+            </div>
+
+            <!-- Visualizer EQ -->
+            <div class="player-eq-visualizer" id="player-eq">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="player-exp-progress-wrapper">
+                <span class="player-time" id="player-current-time">0:00</span>
+                <div class="player-exp-progress-bar" id="player-exp-progress-bar">
+                    <div class="player-exp-progress" id="player-progress"></div>
+                    <div class="player-exp-thumb"></div>
+                </div>
+                <span class="player-time" id="player-duration">0:00</span>
+            </div>
+
+            <!-- Kontrol -->
+            <div class="player-exp-controls">
+                <button class="player-ctrl-btn" id="player-prev-btn" aria-label="Previous">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                        <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                    </svg>
+                </button>
+                <button class="player-ctrl-btn player-ctrl-main" id="spotify-play-btn" aria-label="Play/Pause">
+                    <svg class="icon-play-svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg class="icon-pause-svg hidden" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                </button>
+                <button class="player-ctrl-btn" id="player-next-btn" aria-label="Next">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                        <path d="M6 18l8.5-6L6 6v12zm2.5-6l8.5 6V6l-8.5 6z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== MINI BAR (MINIMIZED VIEW) ===== -->
+        <div class="player-mini" id="player-mini" style="display:none;">
+            <div class="player-mini-art">
+                <img src="assets/birthday_illustration.png" alt="Album Art" class="mini-art-img">
+            </div>
+            <div class="player-mini-info">
+                <span class="player-mini-title">Masa Ini, Nanti, Dan Masa Indah Lainnya</span>
+                <span class="player-mini-artist">NUCA</span>
+            </div>
+            <button class="player-mini-play-btn" id="player-mini-play-btn" aria-label="Play/Pause">
+                <svg class="icon-play-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg class="icon-pause-svg hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+            </button>
+            <button class="player-expand-btn" id="player-expand-btn" aria-label="Expand Player">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="player-mini-progress-bar" id="player-mini-progress-bar" style="display:none;">
+            <div class="player-mini-progress" id="player-mini-progress"></div>
+        </div>
+
+        <audio id="bg-music" loop>
+            <source src="assets/lagu.mp3" type="audio/mp3">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <!-- 3. KONTEN UTAMA (APP CONTAINER) -->
+    <main id="app-container" class="app-container hidden">
+
+        <!-- HEADER / NAVIGATION BAR -->
+        <nav class="navbar">
+            <div class="nav-brand">Agnia's Birthday</div>
+            <div class="nav-links">
+                <a href="#surface" class="nav-link active">Surface</a>
+                <a href="#our-memories" class="nav-link">Our Memories</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#the-letter" class="nav-link">The Letter</a>
+                <a href="#wishes" class="nav-link">Wishes</a>
+            </div>
+        </nav>
+
+        <!-- SECTION 1: SURFACE (HERO SECTION) -->
+        <section id="surface" class="hero-section scroll-section">
+            <div class="hero-content">
+                <span class="hero-badge reveal">A MESSAGE CARRIED IN ON THE TIDE, FOR YOU</span>
+                <h1 class="hero-title reveal delay-1">Happy Birthday,<br><span class="text-glow">My Favorite Person</span></h1>
+                <p class="hero-desc reveal delay-2">
+                    somewhere past the breakers, ada a letter yang udah lama waiting for this day. Scroll down, the tide
+                    is coming in, dan ternyata dia bawa something special just for you. <span
+                        class="highlight-text">you.</span>
+                </p>
+                <div class="hero-actions reveal delay-3">
+                    <a href="#our-memories" class="btn btn-primary">Begin the Descent &darr;</a>
+                    <a href="#the-letter" class="btn btn-secondary">Jump Straight to the Letter</a>
+                </div>
+
+                <div class="scroll-dive reveal delay-4">
+                    <span class="scroll-text">SCROLL TO DIVE IN</span>
+                    <div class="mouse-icon">
+                        <div class="wheel"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: OUR MEMORIES (STORY TIMELINE) -->
+        <section id="our-memories" class="timeline-section scroll-section">
+            <div class="section-intro reveal">
+                <span class="section-badge">THE DESCENT BEGINS, ARE YOU READY</span>
+                <h2 class="section-title">Chapters from our story</h2>
+                <p class="section-subtitle">
+                    Every relationship has its own currents, ada hari yang calm, ada momen yang penuh waves, dan ada
+                    little moments yang mungkin hampir terlupakan. Here are a few memories that deserve to come back to
+                    the surface.
+                </p>
+            </div>
+
+            <!-- Vertical Timeline Layout -->
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+
+                <!-- Chapter 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-depth">2m below surface</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card reveal">
+                        <span class="chapter-label">CHAPTER ONE</span>
+                        <h3>where it all started</h3>
+                        <p>Ingat tidak saat kita pertama kali kenal dan mengobrol? Momen itu rasanya sederhana sekali,
+                            tapi siapa sangka kalau itu adalah awal dari perjalanan indah kita sejauh ini. Sejak hari
+                            itu, duniaku perlahan terasa jauh lebih berwarna.</p>
+                    </div>
+                </div>
+
+                <!-- Chapter 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-depth">5m below surface</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card reveal">
+                        <span class="chapter-label">CHAPTER TWO</span>
+                        <h3>the happy moments</h3>
+                        <p>Dari tawa lepas saat membahas hal random, hingga saling berbagi cerita setiap harinya. Semua
+                            momen kecil bersamamu selalu terasa spesial dan tersimpan rapi di dalam ingatan terbaikku.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chapter 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-depth">10m below surface</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card reveal">
+                        <span class="chapter-label">CHAPTER THREE</span>
+                        <h3>growing together</h3>
+                        <p>Kita belajar memahami satu sama lain, mendukung mimpi masing-masing, dan melewati berbagai
+                            rintangan bersama. Terima kasih karena selalu ada di sampingku dan menjadi bagian penting
+                            dari hidupku.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: GALLERY (FAVORITE SHOTS) -->
+        <section id="gallery" class="gallery-section scroll-section">
+            <div class="section-intro reveal">
+                <span class="section-badge">WASHED ASHORE, JUST FOR YOU</span>
+                <h2 class="section-title">A few of my favorite shots of you</h2>
+                <p class="section-subtitle">Tap any photo to look closer.</p>
+            </div>
+
+            <div class="grid-gallery">
+                <!-- Card 1 -->
+                <div class="gallery-card reveal delay-1">
+                    <div class="gallery-img-wrapper">
+                        <img src="assets/1.png" alt="Shot 1" class="gallery-img">
+                    </div>
+                    <div class="gallery-desc">
+                        ngl one smile from you and my whole day just gets so much better.
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="gallery-card reveal delay-2">
+                    <div class="gallery-img-wrapper">
+                        <img src="assets/2.png" alt="Shot 2" class="gallery-img">
+                    </div>
+                    <div class="gallery-desc">
+                        you're literally the reason my heart feels this full, no cap.
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="gallery-card reveal delay-3">
+                    <div class="gallery-img-wrapper">
+                        <img src="assets/3.png" alt="Shot 3" class="gallery-img">
+                    </div>
+                    <div class="gallery-desc">
+                        every single sec with you is hands down my fave.
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="gallery-card reveal delay-4">
+                    <div class="gallery-img-wrapper">
+                        <img src="assets/4.png" alt="Shot 4" class="gallery-img">
+                    </div>
+                    <div class="gallery-desc">
+                        some people search their whole life for happiness, i just found it in you.
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="gallery-card reveal delay-5">
+                    <div class="gallery-img-wrapper">
+                        <img src="assets/5.png" alt="Shot 5" class="gallery-img">
+                    </div>
+                    <div class="gallery-desc">
+                        i'm wearing the smile you gave me, and i'm never taking it off.
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="gallery-card reveal delay-6">
+                    <div class="gallery-img-wrapper">
+                        <img src="assets/6.png" alt="Shot 6" class="gallery-img">
+                    </div>
+                    <div class="gallery-desc">
+                        thank you for being my constant, my calm, and my home.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: THE LETTER (OPEN WHEN FOUND) -->
+        <section id="the-letter" class="letter-section scroll-section">
+            <div class="section-intro reveal">
+                <span class="section-badge">A BOTTLE, FINALLY ASHORE FOR YOU</span>
+                <h2 class="section-title">Open when found</h2>
+            </div>
+
+            <div class="letter-card-container reveal">
+                <div class="letter-decor-bottle" id="letter-bottle-btn">🍾</div>
+                <p class="bottle-hint" id="bottle-hint">Tap the bottle to release the message 🌊</p>
+                <div class="letter-card" id="letter-card">
+                    <div class="letter-body">
+                        <p class="letter-salutation">Dear you,</p>
+                        <p class="letter-main-text" id="interactive-letter-text">
+                            Selamat ulang tahun ya sayang! Di hari istimewa ini, aku berharap kamu mendapatkan
+                            kebahagiaan tak terhingga. Terima kasih telah menjadi sosok terfavorit yang selalu mengerti
+                            dan menemaniku dalam segala situasi. Semoga di usiamu yang baru ini, setiap langkahmu
+                            dipenuhi keberkahan, kemudahan, dan selalu didekatkan dengan kesuksesan. Aku selalu bangga
+                            padamu dan akan selalu mendukungmu kapan pun kamu membutuhkanku. Semoga hubungan kita juga
+                            terus berjalan seindah impian kita bersama.
+                        </p>
+                        <p class="letter-closing" id="letter-signature">&mdash; with so much love, always</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: WISHES (WISHES FOR THE YEAR AHEAD) -->
+        <section id="wishes" class="wishes-section scroll-section">
+            <div class="section-intro reveal">
+                <span class="section-badge">SENT WITH THE CURRENT, FOR YOU</span>
+                <h2 class="section-title">Wishes for the year ahead</h2>
+            </div>
+
+            <!-- Wishes Grid (3 Columns) -->
+            <div class="wishes-grid">
+                <!-- Card 1 -->
+                <div class="wish-item-card reveal delay-1">
+                    <div class="wish-card-header">
+                        <div class="wish-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                            </svg>
+                        </div>
+                        <span class="quote-mark">”</span>
+                    </div>
+                    <p class="wish-text">
+                        this year give you all the calm of the ocean, dan sedalam itu juga hati kamu yang selalu penuh
+                        dengan kindness.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="wish-item-card reveal delay-2">
+                    <div class="wish-card-header">
+                        <div class="wish-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path
+                                    d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.02-.39-1.41 0l-1.06 1.06c-.39.38-.39 1.02 0 1.41s1.02.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.02-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.02.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41z" />
+                            </svg>
+                        </div>
+                        <span class="quote-mark">”</span>
+                    </div>
+                    <p class="wish-text">
+                        hope your days stay this bright, kayak sun yang mantul di atas water, and your nights tetap
+                        peaceful seperti tide yang pelan-pelan balik ke laut.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="wish-item-card reveal delay-3">
+                    <div class="wish-card-header">
+                        <div class="wish-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                            </svg>
+                        </div>
+                        <span class="quote-mark">”</span>
+                    </div>
+                    <p class="wish-text">
+                        may every lil wish kamu pelan-pelan come true, exactly when you need it the most.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="wish-item-card reveal delay-4">
+                    <div class="wish-card-header">
+                        <div class="wish-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <span class="quote-mark">"</span>
+                    </div>
+                    <p class="wish-text">
+                        semoga kamu selalu dikelilingi orang-orang yang mencintaimu sebesar aku mencintaimu, karena kamu layak mendapatkan itu semua.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="wish-item-card reveal delay-5">
+                    <div class="wish-card-header">
+                        <div class="wish-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/>
+                            </svg>
+                        </div>
+                        <span class="quote-mark">"</span>
+                    </div>
+                    <p class="wish-text">
+                        di usiamu yang baru ini, semoga setiap langkahmu terasa lebih ringan dan setiap impianmu terasa semakin dekat.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="wish-item-card reveal delay-6">
+                    <div class="wish-card-header">
+                        <div class="wish-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/>
+                            </svg>
+                        </div>
+                        <span class="quote-mark">"</span>
+                    </div>
+                    <p class="wish-text">
+                        teruslah bersinar dengan caramu sendiri, karena dunia ini jauh lebih indah dengan kehadiranmu di dalamnya.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Final Birthday Ending (Resurfacing) -->
+            <div class="ending-box reveal">
+                <span class="ending-badge">RESURFACING, ALMOST THERE</span>
+                <h3 class="ending-title">Happy Birthday, <br><span class="text-glow">Sayangkuu.</span></h3>
+                <p class="ending-desc">
+                    Thank you for letting me make a little fuss over you today. Makasih udah ngasih aku kesempatan buat
+                    bikin hari kamu terasa sedikit lebih special. Here's to another year of good tides, cerita-cerita
+                    yang lebih indah, dan hari-hari kecil yang mungkin sederhana tapi worth keeping forever. Semoga
+                    semua momen baik pelan-pelan datang ke kamu, stay warm, and keep shining the way you always do.
+                </p>
+
+                <!-- Candles illustration/graphics -->
+                <div class="candles-display">
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>MADE WITH SO MUCH CARE ❤️</p>
+            <p class="footer-copy">&copy; 2026</p>
+        </footer>
+
+    </main>
+
+    <!-- Confetti Overlay Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Lightbox Modal untuk Galeri -->
+    <div id="gallery-modal" class="gallery-modal hidden">
+        <span class="modal-close" id="modal-close">&times;</span>
+        <div class="modal-content">
+            <div id="modal-media-container" class="modal-media-container"></div>
+            <div id="modal-caption" class="modal-caption"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
